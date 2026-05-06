@@ -12,35 +12,30 @@ Each skill is a directory under [`skills/`](./skills) containing a `SKILL.md` an
 
 ## Install
 
-These skills are installable via the [`skills`](https://github.com/vercel-labs/skills) CLI from Vercel Labs.
-
-### Install everything globally (available across all your projects)
+Powered by the [`skills`](https://github.com/vercel-labs/skills) CLI from Vercel Labs.
 
 ```bash
-bunx skills add boltss/skills -g -a claude-code
+bunx skills add boltss/skills
 ```
 
-### Install one specific skill
+That's it — the CLI auto-detects which agents you have installed (Claude Code, Cursor, Codex, and 50+ others) and prompts for scope. Pick "global" if you want the skills available across all your projects, "project" if you want them committed alongside one repo.
+
+### Non-interactive variants
+
+If you want to skip the prompts (e.g. in a setup script):
 
 ```bash
-bunx skills add boltss/skills --skill native-ios-perf-testing -g -a claude-code
+# All skills, global, Claude Code, no prompts
+bunx skills add boltss/skills -g -a claude-code -y
+
+# One specific skill
+bunx skills add boltss/skills --skill native-ios-perf-testing
 ```
-
-### Install into a specific project (committed with the project)
-
-```bash
-cd <your-project>
-bunx skills add boltss/skills --skill native-ios-perf-testing -a claude-code
-```
-
-### Other agents
-
-The `skills` CLI supports 50+ coding agents (Cursor, Codex, OpenCode, Gemini CLI, etc.) — swap `claude-code` for the agent name from [the supported-agents table](https://github.com/vercel-labs/skills#supported-agents). Drop the `-a` flag entirely to be prompted interactively.
 
 ### Updating
 
 ```bash
-bunx skills update -g
+bunx skills update
 ```
 
 ## Local development
